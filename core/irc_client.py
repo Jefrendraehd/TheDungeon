@@ -162,9 +162,16 @@ class IRCBot:
                 if not raw:
                     raise ConnectionError("Remote server closed connection (EOF).")
 
+                try:
+                    line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
+                    if line:
+                        await self.handle_line(line)
+                except asyncio.CancelledError:
+                    raise  # Always let task cancellation propagate
+                except Exception as exc:
+                    self.log(f"[IRC] Handler error (staying connected): {exc}\n{traceback.format_exc()}")
                 self._last_rx = time.monotonic()
                 self._ping_sent = False
-                line = raw.decode("utf-8", errors="ignore").strip()
                 if line:
                     await self.handle_line(line)
 
