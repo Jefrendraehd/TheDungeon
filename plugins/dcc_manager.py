@@ -94,10 +94,13 @@ class Plugin(BasePlugin):
                 return True
 
             target = parts[1].strip()
-            if target.endswith(".py"):
-                target = target[:-3]
-
-            ok, status_msg = await self.bot.reload_plugin(target)
+            if target == "all":
+                ok, status_msg = await self.bot.reload_all_plugins()
+            else:
+                if target.endswith(".py"):
+                    target = target[:-3]
+                    ok, status_msg = await self.bot.reload_plugin(target)
+                    
             prefix = "[ADMIN OK]" if ok else "[ADMIN ERR]"
             await self.bot.privmsg(nick, f"{prefix} {status_msg}")
             return True
