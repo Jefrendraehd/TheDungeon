@@ -128,7 +128,7 @@ class IRCBot:
             await self.send_raw("CAP LS 302", bypass_limiter=True)
 
         await self.send_raw(f"NICK {self.nick}", bypass_limiter=True)
-        await self.send_raw(f"USER {self.base_nick} 0 * :Py-IRC Endless D20 Dungeon", bypass_limiter=True)
+        await self.send_raw(f"USER {self.base_nick} 0 * :Py-IRC Endless Dungeon", bypass_limiter=True)
 
     async def _send_sasl_plain(self):
         payload = f"{self.sasl_user}\x00{self.sasl_user}\x00{self.sasl_pass}".encode("utf-8")
